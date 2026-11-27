@@ -78,17 +78,25 @@ class Score:
         return sum(1 for fact in facts if fact.kind in self.strict_kinds)
 
     @property
+    def strict_found(self) -> int:
+        return self._strict(self.found)
+
+    @property
+    def strict_total(self) -> int:
+        return self.strict_found + self._strict(self.missing)
+
+    @property
     def strict_percent(self) -> float:
         """Percent of numbers, names, codes, dates, times and magnitudes found (GATE-04 input)."""
-        strict_total = self._strict(self.found) + self._strict(self.missing)
-        if strict_total == 0:
+        if self.strict_total == 0:
             return 0.0
-        return 100.0 * self._strict(self.found) / strict_total
+        return 100.0 * self.strict_found / self.strict_total
 
     def report(self) -> str:
         lines = [
             f"facts found: {len(self.found)} of {self.total}",
-            f"strict kinds ({', '.join(sorted(self.strict_kinds))}): {self.strict_percent:.1f}%",
+            f"strict kinds ({', '.join(sorted(self.strict_kinds))}): "
+            f"{self.strict_found} of {self.strict_total} ({self.strict_percent:.1f}%)",
         ]
         if self.missing:
             lines.append("missing:")

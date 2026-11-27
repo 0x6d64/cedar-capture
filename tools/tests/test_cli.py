@@ -5,6 +5,7 @@ import pytest
 from voicetools.cli import main
 
 FIXTURES = Path(__file__).resolve().parents[2] / "fixtures" / "sessions"
+EXAMPLE_FACTS = Path(__file__).resolve().parents[2] / "docs" / "testing" / "planted-facts.json"
 
 
 def test_lint_valid_session_returns_zero(capsys: pytest.CaptureFixture[str]) -> None:
@@ -23,7 +24,16 @@ def test_lint_invalid_session_fails() -> None:
 
 
 def test_check_facts_on_session_file(capsys: pytest.CaptureFixture[str]) -> None:
-    assert main(["check-facts", str(FIXTURES / "valid-basic.session.md"), "--session"]) == 0
+    path = str(FIXTURES / "valid-basic.session.md")
+    assert main(["check-facts", path, "--facts", str(EXAMPLE_FACTS), "--session"]) == 0
     out = capsys.readouterr().out
     assert "facts found:" in out
     assert "F01" not in out.split("missing:")[0]
+
+
+def test_check_facts_requires_a_fact_file(capsys: pytest.CaptureFixture[str]) -> None:
+    """GATE-04: a real recording must never be scored against the example set by accident."""
+    with pytest.raises(SystemExit) as exit_info:
+        main(["check-facts", str(FIXTURES / "valid-basic.session.md"), "--session"])
+    assert exit_info.value.code == 2
+    assert "--facts" in capsys.readouterr().err

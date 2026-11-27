@@ -87,8 +87,12 @@ what you choose to paste.
 ## 6. Scoring
 
 1. **Transcript check (GATE-04):** `voicetools check-facts <transcript> --facts data/recordings/<name>.facts.json`.
-   Numbers, names, codes, dates and times count separately from the rest (`strict_kinds`). With 10 facts, each fact is
-   worth 10 percentage points.
+   `--facts` is required. The GATE-04 percentage counts only the facts whose `kind` is listed in the file's
+   `strict_kinds` (use the list from `planted-facts.json`: number, name, code, date, time, magnitude). Only the `kind`
+   decides: a self-correction about a time that is labelled `time` counts, one labelled with a kind outside the list does
+   not. So check each fact's `kind` when you confirm it, before any scoring. The report lists the missing facts and
+   prints the count behind the percentage. With few strict facts each one weighs a lot: with 6, a single miss gives
+   83.3%, below the 90% PASS line.
 2. **Question check (GATE-09):** mark each answer correct, wrong or missing. Flag every false yes on the hedge and
    never-said questions. A false yes is worse than a wrong or missing answer for this use case.
 3. **Position check:** compare an early, a middle and the last-minute fact. Reported, not gating.

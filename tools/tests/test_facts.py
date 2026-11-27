@@ -49,6 +49,14 @@ def test_missing_facts_are_reported() -> None:
     assert "F01" in score.report()
 
 
+def test_report_shows_the_strict_count_behind_the_percentage() -> None:
+    """GATE-04: the percentage covers strict facts only, so the report shows its numbers."""
+    fact_set = FactSet.load(FACTS)
+    strict_total = sum(1 for fact in fact_set.facts if fact.kind in fact_set.strict_kinds)
+    score = fact_set.score(FULL_TRANSCRIPT.replace("840", "eight forty"))
+    assert f": {strict_total - 1} of {strict_total} (" in score.report()
+
+
 def test_a_number_inside_a_longer_number_does_not_count() -> None:
     score = FactSet.load(FACTS).score("The cabin costs 8400 euros.")
     assert "F01" in {fact.fact_id for fact in score.missing}

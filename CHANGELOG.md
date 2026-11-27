@@ -5,6 +5,9 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 ## [Unreleased]
 
 ### Changed
+- `voicetools check-facts` now requires `--facts`, so a real recording cannot be scored against the invented example set
+  by mistake. The report shows the strict-kind count next to the percentage (GATE-04). The test protocol now says that
+  only strict kinds enter that percentage.
 - Test protocol v2 (human decision, 2026-11-21): one 10 to 15 minute room recording of free rambling in English, with no
   planted script. Facts and questions are chosen afterwards from your own notes and a reference transcript, and you confirm
   them. They are kept in `data/`. The car recording is optional. GATE-02 and the GATE-04 wording follow; GATE-03 is
