@@ -51,10 +51,10 @@ Say something from the checklist in the first minute, and something in the last 
    from reading. Text files go in `data/recordings/`, which the agent may read; what it reads is sent to the model
    provider. Talk about things you would not mind a few people reading.
 6. **Format:** convert to 16 kHz mono 16-bit WAV with the converter from the `audio` extra (ADR-0006). In PowerShell,
-   from the repository root, after `tools\.venv\Scripts\pip install -e "tools[audio]"`:
+   from the repository root, after `.\tools\.venv\Scripts\pip install -e "tools[audio]"`:
 
    ```powershell
-   $ff = tools\.venv\Scripts\python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"
+   $ff = .\tools\.venv\Scripts\python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"
    & $ff -i data\audio\<name>.m4a -ar 16000 -ac 1 -c:a pcm_s16le data\audio\<name>.wav
    ```
 
