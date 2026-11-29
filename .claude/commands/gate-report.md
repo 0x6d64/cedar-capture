@@ -11,3 +11,4 @@ Rules:
    Mark it `PROPOSED`: only a human confirms a gate.
 3. Record device, Android version, tool and model versions, and the recording used, or `UNKNOWN`.
 4. Do not edit thresholds.
+5. Flag implausible or inconsistent numbers; do not correct them.

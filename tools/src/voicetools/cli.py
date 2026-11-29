@@ -9,9 +9,6 @@ from pathlib import Path
 from voicetools.facts import FactSet
 from voicetools.session import ParseResult
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_FACTS = REPO_ROOT / "docs" / "testing" / "planted-facts.json"
-
 
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="voicetools")
@@ -23,9 +20,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--allow-truncated", action="store_true", help="do not fail on a cut-off file"
     )
 
-    check = commands.add_parser("check-facts", help="score a transcript against the planted facts")
+    check = commands.add_parser("check-facts", help="score a transcript against a fact file")
     check.add_argument("transcript", type=Path)
-    check.add_argument("--facts", type=Path, default=DEFAULT_FACTS)
+    check.add_argument(
+        "--facts", type=Path, required=True, help="confirmed facts of this recording (JSON)"
+    )
     check.add_argument(
         "--session",
         action="store_true",

@@ -11,6 +11,8 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+# Desktop audio conversion only, never imported by voicetools (ADR-0006).
+audio = ["imageio-ffmpeg==0.8.2"]
 
 [project.scripts]
 voicetools = "voicetools.cli:main"

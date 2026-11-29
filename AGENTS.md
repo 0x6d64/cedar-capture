@@ -60,10 +60,10 @@ Run every check that applies to your change before you finish.
 
 ## Agent roles
 
-Claude Code subagents live in `.claude/agents/` and are edited there directly. There are three:
-`reviewer` (read-only), `doc-auditor` (read-only) and `results-scribe` (writes only the results log). Run `reviewer` on
-every change before a human looks at it. An agent must not review its own work. Other tools (Copilot, Codex) get the
-rules from this file.
+Claude Code subagents live in `.claude/agents/` and are edited there directly. There is one: `reviewer` (read-only).
+Run it before a human looks at any change to code (including CI and hooks), dependencies, gates or the test protocol;
+other small documentation edits do not need it. An agent must not review its own work. Other tools (Copilot, Codex) get
+the rules from this file.
 
 ## How to work
 
@@ -145,6 +145,7 @@ Never:
 
 1. Tests pass locally (commands above), including new tests for new behavior.
 2. No new warnings from `ruff`, `mypy`, or the Kotlin compiler.
-3. Docs updated where behavior or IDs changed. `CHANGELOG.md` updated for user-visible changes.
+3. Docs updated where behavior or IDs changed. No changelog is kept until there is a released product; git history
+   records the changes.
 4. Results log updated if you produced or received measurements.
 5. A short hand-off note: what changed, what you could not verify, what a human must do next.

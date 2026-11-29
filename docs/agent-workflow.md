@@ -7,21 +7,16 @@ workflow keeps those apart so agents never fabricate evidence.
 
 | Role | Does | Never does |
 | --- | --- | --- |
-| Agent | Code, tests, scripts, docs, draft results entries from pasted numbers | Mark gates PASS, change thresholds, invent numbers, read `data/` |
+| Agent | Code, tests, scripts, docs, draft results entries from pasted numbers | Mark gates PASS, change thresholds, invent numbers, read `data/audio/` |
 | Human | Runs anything on the phone, makes recordings, confirms gates, accepts ADRs, chooses models | |
 
 ## Agent definitions
 
-Three Claude Code subagents live in `.claude/agents/` and are edited there directly. Implementation work is done by the
-main session, which follows `AGENTS.md`; there are no per-module engineer agents.
+One Claude Code subagent lives in `.claude/agents/` and is edited there directly: `reviewer`, an independent read-only
+review before a human looks. All other work, including drafting results entries (`/gate-report`), is done by the main
+session, which follows `AGENTS.md`.
 
-| Agent | Use it for | Writes |
-| --- | --- | --- |
-| `results-scribe` | Draft results entries from pasted numbers; proposes labels only | results log |
-| `reviewer` | Independent read-only review before a human | no |
-| `doc-auditor` | Read-only ID and number consistency audit | no |
-
-An agent never reviews its own change: run `reviewer` as a separate agent.
+An agent never reviews its own change: run `reviewer` as a separate agent. `AGENTS.md` says which changes need it.
 
 ## The loop
 
