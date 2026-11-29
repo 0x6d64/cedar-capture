@@ -103,3 +103,11 @@ must be checked first.
 | STEP-37 | Metrics sampling: memory, thermal status, per-stage timings into a log | S D | complete log for a 30-minute run | |
 | STEP-38 | 30-minute soak then 2-hour drive (charging, mounted, navigation app, your headset) | D H | complete session file and metrics log for 2 hours | |
 | STEP-39 | Fill results log for GATE-01 to GATE-10, write the one-page go/no-go note | H | note written | |
+
+## Deferred
+
+Not part of the proof of concept. Do not start before the gates are measured and the go/no-go note (STEP-39) says go.
+
+| ID | Step | Who | Exit check | Status |
+| --- | --- | --- | --- | --- |
+| STEP-43 | Reduce raw audio storage on the phone with a reasonable compression. Candidate: FLAC (lossless), applied to each finished WAV chunk (after STEP-09), so capture itself stays unchanged. Needs an ADR that revisits DEC-10 (uncompressed WAV chunks). Encoder support on the Pixel 7 is UNVERIFIED | A S D H | storage saving measured and recorded; decoded samples identical to the WAV (if lossless); a kill during compression loses no audio; GATE-03 measured with compression running | |
