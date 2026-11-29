@@ -7,7 +7,7 @@ workflow keeps those apart so agents never fabricate evidence.
 
 | Role | Does | Never does |
 | --- | --- | --- |
-| Agent | Code, tests, scripts, docs, draft results entries from pasted numbers | Mark gates PASS, change thresholds, invent numbers, read `data/` |
+| Agent | Code, tests, scripts, docs, draft results entries from pasted numbers | Mark gates PASS, change thresholds, invent numbers, read `data/audio/` |
 | Human | Runs anything on the phone, makes recordings, confirms gates, accepts ADRs, chooses models | |
 
 ## Agent definitions

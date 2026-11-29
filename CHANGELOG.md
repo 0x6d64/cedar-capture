@@ -5,6 +5,8 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 ## [Unreleased]
 
 ### Changed
+- Audio now lives in `data/audio/` (human decision, 2026-11-29). Agents are blocked from reading that folder only; text
+  files elsewhere in `data/` are readable.
 - `voicetools check-facts` now requires `--facts`, so a real recording cannot be scored against the invented example set
   by mistake. The report shows the strict-kind count next to the percentage (GATE-04). The test protocol now says that
   only strict kinds enter that percentage.
@@ -22,6 +24,7 @@ All notable changes to this project are documented here. Format: Keep a Changelo
   Sources, raw numbers and caveats: `docs/pinned-versions.md` and `docs/results/RESULTS-LOG.md`.
 
 ### Added
+- Optional `audio` extra with a pinned `imageio-ffmpeg`, to convert recordings to WAV from the project venv (ADR-0006).
 - Pre-commit hooks (`.pre-commit-config.yaml`, revisions pinned to commit SHAs): file hygiene, ruff check and format,
   mypy, and a block on committing `data/`, `models/` or audio files.
   `fixtures/` is excluded from the whitespace fixers because it is ground truth.

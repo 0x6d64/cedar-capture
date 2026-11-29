@@ -47,9 +47,18 @@ Say something from the checklist in the first minute, and something in the last 
 4. **How to talk:** do not read from a script. Pauses, false starts and topic jumps are welcome; they are what the app
    must handle.
 5. **Privacy:** real rambling can contain personal details. The recording and everything derived from it stays in `data/`,
-   which is git-ignored. Talk about things you would not mind a few people reading.
-6. **Format:** convert to 16 kHz mono 16-bit WAV. One way, not yet run in this project:
-   `ffmpeg -i input.m4a -ar 16000 -ac 1 -c:a pcm_s16le data/recordings/<name>.wav`.
+   which is git-ignored. Audio, original and WAV, goes in `data/audio/`, which `.claude/settings.json` blocks the agent
+   from reading. Text files go in `data/recordings/`, which the agent may read; what it reads is sent to the model
+   provider. Talk about things you would not mind a few people reading.
+6. **Format:** convert to 16 kHz mono 16-bit WAV with the converter from the `audio` extra (ADR-0006). In PowerShell,
+   from the repository root, after `tools\.venv\Scripts\pip install -e "tools[audio]"`:
+
+   ```powershell
+   $ff = tools\.venv\Scripts\python -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())"
+   & $ff -i data\audio\<name>.m4a -ar 16000 -ac 1 -c:a pcm_s16le data\audio\<name>.wav
+   ```
+
+   The output includes the recording's length (`Duration:`).
 
 ## 3. Right after recording, before any transcript (5 minutes)
 
@@ -64,12 +73,12 @@ Make a transcript you trust, at `data/recordings/<name>.reference.txt`. Either t
 **while listening** to the audio.
 
 The draft must not come from the engine under test. A desktop transcription tool would be a new dependency and needs an
-ADR. The agent cannot listen to audio and cannot read `data/` (blocked in `.claude/settings.json`). You share with it only
-what you choose to paste.
+ADR. The agent cannot listen to audio and is blocked from reading `data/audio/`. It can read the transcript in
+`data/recordings/`, so ask it to only once the transcript is finished.
 
 ## 5. Choosing facts and questions (with the agent)
 
-1. Paste your notes from section 3, plus the passages of the reference transcript around each fact, into the chat.
+1. Ask the agent to read your notes from section 3 and the reference transcript, or paste the parts you want to share.
 2. The agent proposes about 10 facts:
    - at least one of each type in section 1
    - spread across early, middle and late positions

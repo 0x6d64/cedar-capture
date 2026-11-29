@@ -10,3 +10,4 @@ Only the project owner moves an ADR to Accepted. Agents may draft ADRs (status P
 | 0003 | The capture service owns the pipeline; raw audio is written first | Proposed |
 | 0004 | Plain Markdown session format with tagged entries | Proposed |
 | 0005 | Share fixtures, not code, between Kotlin and Python | Proposed |
+| 0006 | imageio-ffmpeg as the desktop audio converter | Proposed |

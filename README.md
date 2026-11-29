@@ -42,8 +42,8 @@ go/no-go evidence (see `docs/gates.md`) before any larger investment.
 
 ```bash
 # Python tools
-cd tools && python -m venv .venv && . .venv/bin/activate
-pip install -e ".[dev]"
+cd tools && python -m venv .venv && . .venv/bin/activate   # Windows PowerShell: .venv\Scripts\Activate.ps1
+pip install -e ".[dev]"      # add the "audio" extra to convert recordings: ".[dev,audio]" (ADR-0006)
 ruff check . && ruff format --check . && mypy src && pytest
 
 # Git hooks (from the repository root; pre-commit is installed separately, e.g. `pipx install pre-commit`)
