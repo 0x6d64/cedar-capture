@@ -12,7 +12,7 @@
       "Bash(git log:*)"
     ],
     "deny": [
-      "Read(./data/**)",
+      "Read(./data/audio/**)",
       "Read(./models/**)",
       "Read(./.env)",
       "Bash(rm -rf:*)"
