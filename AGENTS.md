@@ -60,10 +60,9 @@ Run every check that applies to your change before you finish.
 
 ## Agent roles
 
-Claude Code subagents live in `.claude/agents/` and are edited there directly. There are three:
-`reviewer` (read-only), `doc-auditor` (read-only) and `results-scribe` (writes only the results log). Run `reviewer` on
-every change before a human looks at it. An agent must not review its own work. Other tools (Copilot, Codex) get the
-rules from this file.
+Claude Code subagents live in `.claude/agents/` and are edited there directly. There is one: `reviewer` (read-only).
+Run it on every change before a human looks at it. An agent must not review its own work. Other tools (Copilot, Codex)
+get the rules from this file.
 
 ## How to work
 

@@ -5,6 +5,7 @@ All notable changes to this project are documented here. Format: Keep a Changelo
 ## [Unreleased]
 
 ### Changed
+- Removed the `doc-auditor` and `results-scribe` subagents (human decision, 2026-11-29). Only `reviewer` remains.
 - Audio now lives in `data/audio/` (human decision, 2026-11-29). Agents are blocked from reading that folder only; text
   files elsewhere in `data/` are readable.
 - `voicetools check-facts` now requires `--facts`, so a real recording cannot be scored against the invented example set
