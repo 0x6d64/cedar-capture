@@ -19,7 +19,7 @@
 - [ ] No invented numbers; every figure is from `docs/results/RESULTS-LOG.md` or a cited source
 - [ ] Anything unverified is labeled `UNVERIFIED`
 - [ ] No gate marked PASS by the author; no threshold changed
-- [ ] Docs and `CHANGELOG.md` updated where needed
+- [ ] Docs updated where needed
 
 ## Hand-off
 

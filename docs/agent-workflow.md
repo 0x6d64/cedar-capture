@@ -16,7 +16,7 @@ One Claude Code subagent lives in `.claude/agents/` and is edited there directly
 review before a human looks. All other work, including drafting results entries (`/gate-report`), is done by the main
 session, which follows `AGENTS.md`.
 
-An agent never reviews its own change: run `reviewer` as a separate agent.
+An agent never reviews its own change: run `reviewer` as a separate agent. `AGENTS.md` says which changes need it.
 
 ## The loop
 
